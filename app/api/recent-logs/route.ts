@@ -3,6 +3,13 @@ import { waitRandomDelay } from "@/utils/helpers";
 export async function GET() {
   await waitRandomDelay();
 
+  if (Math.random() < 0.5) {
+    return new Response(
+      JSON.stringify({ error: "Random simulated server error" }),
+      { status: 500 }
+    );
+  }
+
   const data = {
     logs: [
       {
